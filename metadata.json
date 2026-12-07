@@ -1,0 +1,6 @@
+{
+  "name": "NOIR & BEAN",
+  "description": "The Art of Slowing Down. Luxury specialty coffee café and artisan bakery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #171411;
+  --color-charcoal: #211C18;
+  --color-cream: #EDE3D3;
+  --color-gold: #A47B50;
+  --color-champagne: #D6B287;
+  --color-softwhite: #F8F5EF;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #171411;
+    color: #F8F5EF;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid #A47B50;
+    outline-offset: 3px;
+  }
+}
+
+/* Fine champagne-gold editorial hairline utility */
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(164, 123, 80, 0) 0%,
+    rgba(164, 123, 80, 0.55) 50%,
+    rgba(164, 123, 80, 0) 100%
+  );
+}
+
+/* Subtle ambient espresso warmth for dark editorial canvases */
+.ambient-espresso-glow {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    rgba(164, 123, 80, 0.08) 0%,
+    rgba(23, 20, 17, 0) 75%
+  );
+}
+
+/* Subtle tactile press feedback & diagonal champagne sheen */
+.btn-tactile {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.btn-tactile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(248, 245, 239, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%) skewX(-18deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-tactile:hover::after {
+  transform: translateX(135%) skewX(-18deg);
+}
+
+.btn-tactile:active {
+  transform: scale(0.978);
+}
+
+@keyframes subtleGlowDrift {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate3d(2%, -1%, 0) scale(1.04);
+  }
+}
+
+.animate-glow-drift {
+  animation: subtleGlowDrift 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile::after {
+    display: none;
+  }
+  .btn-tactile:active {
+    transform: none;
+  }
+  .animate-glow-drift {
+    animation: none;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171411;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A312A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A47B50;
+}
